@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- A background child with no `tools` allowlist got none of the servers of Pi's built-in MCP, while the parent reached them through codemode. Only `mcp:` entries in an explicit `tools` list connected them. The child now loads Pi's built-in MCP the way the Pi CLI does: each server keeps its configured exposure (with the default `codemode`, the child's scripts call its tools), `-builtin:mcp` in the `extensions` setting still turns it off, and an ambient pi-mcp-adapter still replaces it. Agents with only `excludeTools` get it too. Foreground children, explicit allowlists and a capability ceiling that denies extensions do not change.
+
 ## [0.90.0] - 2026-11-22
 
 ### Highlights
